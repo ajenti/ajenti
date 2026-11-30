@@ -84,7 +84,8 @@ def checkOnDom(hostname, port='443'):
         issuer = cert.get_issuer().get_components()
         # Issuer be like [(b'C', b'US'), (b'O', b"Let's Encrypt"), (b'CN', b'R3')]
         # Extract Organization name
-        certDetails['issuer'] = [e[1] for e in issuer if e[0]==b'O'][0].decode()
+        organization = next((e[1] for e in issuer if e[0]==b'O'), None)
+        certDetails['issuer'] = organization.decode() if organization else None
         certDetails['subject'] = dict(cert.get_subject().get_components())
 
     except TimeoutError:
