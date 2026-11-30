@@ -301,6 +301,10 @@ class Handler(HttpPlugin):
         :type http_context: HttpContext
         """
 
+        if os.getuid() != 0:
+            http_context.respond_forbidden()
+            return ''
+
         self.context.worker.restart_master()
 
     @get('/api/core/languages')
