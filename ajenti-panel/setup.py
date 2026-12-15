@@ -9,10 +9,10 @@ from setuptools import find_packages
 
 setup(
     name='ajenti-panel',
-    version='2.2.18',
+    version='2.2.19',
     python_requires='>=3',
     install_requires=[
-        'aj==2.2.18',
+        'aj==2.2.19',
         'pyyaml',
         'requests',
     ],
