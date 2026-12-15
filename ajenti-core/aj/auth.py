@@ -196,11 +196,11 @@ class AuthenticationService():
     def check_password(self, username, password):
         return self.get_provider().authenticate(username, password)
 
-    def check_sudo_password(self, username, password):
+    def check_sudo_password(self, target, password):
         if not aj.config.data['auth'].get('allow_sudo', False):
             return False
         sudo = subprocess.Popen(
-            ['sudo', '-S', '-k', '-u', username, '--', 'ls'],
+            ['sudo', '-S', '-k', '-u', target, '--', 'ls'],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
