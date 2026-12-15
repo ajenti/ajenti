@@ -189,8 +189,14 @@ class Handler(HttpPlugin):
 
         elif mode == 'sudo':
             target = 'root'
+            if not self.context.identity or not auth.get_provider().allows_sudo_elevation:
+                gevent.sleep(3)
+                return {
+                    'success': False,
+                    'error': _('Authorization failed'),
+                }
             try:
-                if auth.check_sudo_password(username, password):
+                if auth.check_sudo_password(target, password):
                     self.context.worker.terminate()
                     auth.prepare_session_redirect(http_context, target, None)
                     return {
