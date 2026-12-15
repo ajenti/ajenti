@@ -12,21 +12,21 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ['3.8', '3.9', '3.10', '3.11', '3.12']
+        python-version: ['3.10', '3.11', '3.12']
         node-version: [18.x, 19.x]
     runs-on: ${{ matrix.os }}
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
     - name: Installing Apt packages
       run: |
         sudo apt update
-        sudo apt install python3-dbus python3-lxml python3-pip libaugeas-dev augeas-tools build-essential python3-venv python3-dev python3-augeas libssl-dev python3-apt ntpdate
+        sudo apt install python3-dbus python3-lxml python3-pip libaugeas-dev augeas-tools build-essential python3-venv python3-dev python3-augeas libssl-dev python3-apt ntpsec-ntpdate
     - name: Set up Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node-version }}
     - name: Install npm dependencies
